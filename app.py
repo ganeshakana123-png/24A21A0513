@@ -13,14 +13,14 @@ orders=[]
 #Home page
 @app.route("/")
 def home():
-    return " " "
+    return """
     <h1>ONLINE GROCERY DELEVERY</h1>
     <H2>wELCOME TO GROCERY STROE</h2>
     <p>Python flask cloud application</p>
     <a href="/products">view products</a><br><br>
     <a href="/cart">view cart</a><br><br>
     <a href="/orders">place order</a>
-    " " "
+    """
 #view products
 @app.route("/cart")
 def add_cart():
