@@ -3,68 +3,59 @@ import os
 
 app = Flask(__name__)
 
+#Grocery products
 products = [
-    {"id": 1, "name": "Rice", "price": 60},
-    {"id": 2, "name": "Milk", "price": 30},
-    {"id": 3, "name": "Sugar", "price": 45},
-    {"id": 4, "name": "Tomatoes", "price": 40},
-    {"id": 5, "name": "Potatoes", "price": 35}
+	{"id": 1, "name": "Rice", "price":60},
+	{"id": 2, "name": "Milk", "price":30},
+	{"id": 3, "name": "Sugar", "price":45},
+	{"id": 4, "name": "Tomatoes", "price":40},
+	{"id": 5, "name": "Potatoes", "price":35}
 ]
-
 cart = []
 orders = []
 
-# Home page
+#Home Page
 @app.route("/")
 def home():
-    return """
-    <h1>ONLINE GROCERY DELIVERY</h1>
-    <h2>WELCOME TO GROCERY STORE</h2>
-    <p>Python Flask Cloud Application</p>
-    <a href="/products">View Products</a><br><br>
-    <a href="/cart">View Cart</a><br><br>
-    <a href="/orders">Place Order</a>
-    """
-
-# View products
+	return """
+	<h1>ONLINE GROCERY DELIVERY</h1>
+	<h2>Welcome to Grocery Store</h2>
+	<p>Python Flask Cloud Application</p>
+	<a href="/products">View Products</a><br><br>
+	<a href="/cart">View Cart</a><br><br>
+	<a href="/orders">Place Order</a>
+	"""
+#View Products
 @app.route("/products")
 def view_products():
-    return jsonify(products)
-
-# Add product to cart
+	return jsonify(products)
+#Add rice to cart
 @app.route("/cart")
 def add_cart():
-    cart.append(products[0])
-    return jsonify({
-        "message": "Rice added to cart",
-        "cart": cart
-    })
-
-# Place order
+	cart.append(products[0])
+	return jsonify({
+		"message": "Rice added to cart",
+		"cart": cart
+	})
+#Place Order
 @app.route("/orders")
 def place_order():
-
-    if not cart:
-        return jsonify({"message": "Cart is empty"})
-
-    total = sum(item["price"] for item in cart)
-
-    order = {
-        "order_id": len(orders) + 1,
-        "total": total,
-        "status": "Order confirmed"
-    }
-
-    orders.append(order)
-    cart.clear()
-
-    return jsonify(order)
-
-# Run application
+	if not cart:
+		return jsonify({"message": "Cart is empty"})
+	total = sum(item["price"] for item in cart)
+	order = {
+		"order_id": len(orders) + 1,
+		"total": total,
+		"status": "Order Confirmed"
+	}
+	orders.append(order)
+	cart.clear()
+	return jsonify(order)
+#Run application
 if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000))
-    )
+	app.run(
+		host="0.0.0.0",
+		port=int(os.environ.get("PORT", 5000))
+	)
 
-    
+	
